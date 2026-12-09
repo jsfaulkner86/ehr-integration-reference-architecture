@@ -68,7 +68,7 @@ Corrections backed by a public source are welcome: see [CONTRIBUTING.md](CONTRIB
 
 ## About the author
 
-**John Faulkner, EHR Integration Architect.** I lead SMART on FHIR and HL7 integration work across Epic, athenahealth and eClinicalWorks, as architect and technical lead for development teams. I have 14 years of experience in Epic environments.
+**John Faulkner, EHR Integration Solution Architect.** I lead SMART on FHIR and HL7 integration work across Epic, athenahealth and eClinicalWorks, as architect and technical lead for development teams. I have 14 years of experience in Epic environments.
 
 [LinkedIn](https://linkedin.com/in/johnathonfaulkner) · [GitHub](https://github.com/jsfaulkner86)
 
