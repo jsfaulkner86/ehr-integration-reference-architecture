@@ -1,0 +1,2 @@
+# hhs.gov blocks automated link checkers (403). These are canonical HHS URLs; check them by hand.
+^https://www\.hhs\.gov/
