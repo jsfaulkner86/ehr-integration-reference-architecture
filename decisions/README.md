@@ -6,6 +6,11 @@ Each record captures one significant decision: the context, the options that wer
 |---|---|---|
 | [0001](0001-smart-on-fhir-over-proprietary-apis.md) | SMART on FHIR as the integration surface, not proprietary vendor APIs | Accepted |
 | [0002](0002-fhir-r4-us-core-baseline.md) | FHIR R4 with US Core as the baseline, discovered at runtime | Accepted |
+| [0003](0003-public-vs-confidential-client-pkce.md) | Confidential client behind a backend-for-frontend; PKCE everywhere | Accepted |
+| [0004](0004-minimum-necessary-scopes.md) | Request the minimum necessary scopes, as narrowly as each server allows | Accepted |
+| [0005](0005-where-v2-to-fhir-mapping-lives.md) | HL7 v2-to-FHIR mapping lives upstream, never in the app | Accepted |
+| [0006](0006-token-and-session-storage.md) | Tokens stay server-side; the browser holds only a session cookie | Accepted |
+| [0007](0007-per-ehr-adapter-layer.md) | A per-EHR adapter layer, not a lowest-common-denominator app | Accepted |
 
 New records start from the [template](0000-template.md).
 
