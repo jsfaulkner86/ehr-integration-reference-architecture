@@ -12,6 +12,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Changed
 
+- Demos: linked the published [`smart-on-fhir-launch-demo`](https://github.com/jsfaulkner86/smart-on-fhir-launch-demo) with its live demo.
 - Demos: linked the published [`hl7v2-lab-results-to-fhir`](https://github.com/jsfaulkner86/hl7v2-lab-results-to-fhir) converter.
 
 ## [0.1.0] - 2026-12-09
