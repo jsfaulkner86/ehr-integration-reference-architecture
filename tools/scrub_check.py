@@ -16,10 +16,12 @@ import sys
 
 SKIP_DIRS = {".git", ".venv", ".superpowers", "node_modules", "__pycache__"}
 SKIP_FILES = {".scrub-terms"}
-_SEPARATORS = re.compile(r"[\s\-_]+")
+_SEPARATORS = re.compile(r"[^a-z0-9]+")
 
 
 def normalize(text: str) -> str:
+    """Lowercase and drop every non-alphanumeric character, so spacing and
+    punctuation variants (Acme-Health, acme.health, acme/health) all match."""
     return _SEPARATORS.sub("", text.lower())
 
 
@@ -66,22 +68,40 @@ def _scan_files(paths: list[str], terms: list[str]) -> int:
     return hits
 
 
+_COMMIT_LINE = re.compile(r"^commit [0-9a-f]{40}$")
+
+
 def _scan_history(terms: list[str]) -> int:
+    """Scan every commit: author, message, and every added or removed line."""
     log = subprocess.run(
-        ["git", "log", "-p", "--all", "--format=commit %H"],
+        ["git", "log", "-p", "--all", "--format=commit %H%n%an %ae%n%B"],
         capture_output=True, text=True, errors="replace", check=True,
     ).stdout
-    hits, commit, current_file = 0, "?", "?"
+    hits, commit, where, state = 0, "?", "?", "message"
     for line in log.splitlines():
-        if line.startswith("commit "):
-            commit = line.split()[1][:8]
-        elif line.startswith("+++ ") or line.startswith("--- "):
-            if line[4:] != "/dev/null":
-                current_file = line[6:] if line[4:6] in ("a/", "b/") else line[4:]
-        elif line.startswith(("+", "-")):
-            for term in find_hits(line[1:], terms):
-                print(f"{commit}:{current_file}: {term}")
-                hits += 1
+        if _COMMIT_LINE.match(line):
+            commit, where, state = line.split()[1][:8], "(commit message)", "message"
+            continue
+        if line.startswith("diff --git "):
+            state = "headers"
+            continue
+        if state == "headers":
+            if line.startswith(("--- ", "+++ ")):
+                path = line[4:]
+                if path != "/dev/null":
+                    where = path[2:] if path[:2] in ("a/", "b/") else path
+            elif line.startswith("@@"):
+                state = "hunk"
+            continue
+        if state == "message":
+            text = line
+        elif state == "hunk" and line.startswith(("+", "-")):
+            text = line[1:]
+        else:
+            continue
+        for term in find_hits(text, terms):
+            print(f"{commit}:{where}: {term}")
+            hits += 1
     return hits
 
 

@@ -20,7 +20,7 @@ sequenceDiagram
     AS->>U: Select patient (if proxy access) and approve scopes
     AS-->>App: Redirect with code + state
     App->>AS: POST /token (code, code_verifier)
-    AS-->>App: access_token, patient, granted scope, refresh_token
+    AS-->>App: access_token, patient, granted scope, refresh_token (if granted)
     App->>API: GET Observation?patient={id}&category=laboratory
     API-->>App: Lab results (US Core)
 ```

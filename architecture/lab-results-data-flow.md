@@ -48,14 +48,14 @@ flowchart TD
 | OBR-25 result status (`P`, `F`, `C`, `X`) | `DiagnosticReport.status` (`preliminary`, `final`, `corrected`, `cancelled`) | Determines whether a clinician may act on the result |
 | OBX-11 observation status | `Observation.status` | Individual results can be corrected inside a final report |
 | OBX-3 observation identifier (LOINC) | `Observation.code` | The only reliable way to trend the same test across labs |
-| OBX-5 value + OBX-6 units | `Observation.valueQuantity` (UCUM) | Units missing or non-UCUM is common; never guess |
+| OBX-5 value + OBX-6 units | `Observation.value[x]` by OBX-2 type: `valueQuantity` (NM/SN, UCUM units), `valueString` (ST/TX), `valueCodeableConcept` (CE/CWE) | Units missing or non-UCUM is common; never guess |
 | OBX-7 reference range | `Observation.referenceRange` | Lab-specific; show as sent |
 | OBX-8 abnormal flags | `Observation.interpretation` | Drives highlighting; don't re-derive in the app |
 | SPM segment | `Specimen` | Collection time can differ from result time |
 
 ## Corrections and amendments
 
-A corrected result must **replace** the earlier one in what users see, with the correction clearly marked. It must never show up as a second, separate result. That requires the interface engine to keep a stable identity per result (usually from the placer/filler order number plus the OBX sequence) and update the same FHIR resource. The app then:
+A corrected result must **replace** the earlier one in what users see, with the correction clearly marked. It must never show up as a second, separate result. That requires the interface engine to keep a stable identity per result, built from the filler order number (OBR-3) plus the observation code (OBX-3) and sub-ID (OBX-4), and to update the same FHIR resource. Don't key on OBX-1 (Set ID): it's only a position, and labs often renumber it in corrected messages. The app then:
 
 - shows `corrected` and `amended` results with a visible badge and the time of correction,
 - never caches a result in a way that would hide a later correction, and

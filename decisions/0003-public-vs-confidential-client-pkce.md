@@ -6,7 +6,7 @@
 
 SMART distinguishes **public clients**, which can't keep a secret (code running entirely in a browser or on a phone), from **confidential clients**, which can (code running on a server). The choice affects which authentication methods the EHR will allow, whether refresh tokens are issued, how long sessions can last, and how a security reviewer will judge the app.
 
-SMART App Launch 2.0 requires PKCE for all clients. It also defines asymmetric client authentication (`private_key_jwt`) as the preferred method for confidential clients. Current OAuth security guidance ([RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)) advises against keeping tokens in browser-accessible storage.
+SMART App Launch 2.0 requires PKCE for all clients. It also defines asymmetric client authentication (`private_key_jwt`) as the preferred method for confidential clients. IETF guidance for browser-based apps ([OAuth 2.0 for Browser-Based Applications](https://datatracker.ietf.org/doc/draft-ietf-oauth-browser-based-apps/)) recommends a backend-for-frontend and advises against keeping tokens in browser-accessible storage. General OAuth hardening follows [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700).
 
 ## Decision
 

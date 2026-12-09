@@ -21,7 +21,7 @@ sequenceDiagram
     AS-->>App: Redirect with code + state
     Note over App: Verify state matches
     App->>AS: POST /token (code, code_verifier)
-    AS-->>App: access_token, patient, encounter, scope, expires_in, refresh_token
+    AS-->>App: access_token, patient, encounter, scope, expires_in, refresh_token (if granted)
     App->>API: GET DiagnosticReport?patient={id}&category=LAB
     App->>API: GET Observation?patient={id}&category=laboratory
     API-->>App: Lab results (US Core)

@@ -12,8 +12,8 @@
 | **Published test patients** | Yes [E3] | Yes, 7 test patients listed with FHIR IDs [A2] | Confirm with vendor |
 | **EHR (embedded) launch** | Supported [E2] | Provider apps with a launch URL are configured as embedded apps in athenaOne [A1] | Supported ("EMR Launch") [C2] |
 | **Standalone launch** | Supported (patient portal) [E2] | Supported for PHR apps (3-legged OAuth) [A1] | Supported [C2] |
-| **Client authentication** | JWT assertion signed with a registered key pair [E2] | Client ID + secret for sandbox calls [A2]; confirm asymmetric support with vendor | Asymmetric private-key JWT (recommended) or client secret [C2] |
-| **Refresh tokens** | Require JWT client authentication and the "require refresh tokens" app setting [E2] | Confirm with vendor | Confirm with vendor |
+| **Client authentication** | JWT assertion signed with a registered key pair (documented, preferred) [E2]; confirm other methods with vendor | Client ID + secret for sandbox calls [A2]; confirm asymmetric support with vendor | Asymmetric private-key JWT (recommended) or client secret [C2] |
+| **Refresh tokens** | Docs tie refresh tokens to JWT client authentication and a refresh-token app setting [E2]; confirm current rules | Confirm with vendor | Confirm with vendor |
 | **FHIR / data baseline** | FHIR R4 (older DSTU2/STU3 also listed); USCDI [E1] | FHIR R4 Certified APIs for USCDI data elements [A1] | FHIR R4, USCDI v3 [C1] |
 | **Lab results read** | `Observation` (Labs) and `DiagnosticReport` (Results): R4 read + search [E1] | Via Certified FHIR R4 (USCDI) APIs [A1] | Via FHIR R4 APIs; confirm resource list in API specifications [C1] |
 | **Other capabilities worth knowing** | Multiple FHIR versions side by side | CDS Hooks, event notifications, changed-data subscriptions [A3] | Backend services (bulk) with asymmetric auth [C2] |

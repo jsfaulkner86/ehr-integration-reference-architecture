@@ -30,7 +30,7 @@ In the default design ([system context](../architecture/system-context.md)), the
 
 ## Implementation notes
 
-- Keep a stable identity per result (filler order number + OBX sequence) so a corrected message **updates** the existing resource instead of creating a duplicate. See [lab results data flow](../architecture/lab-results-data-flow.md).
+- Keep a stable identity per result (filler order number OBR-3 + observation code OBX-3 + sub-ID OBX-4) so a corrected message **updates** the existing resource instead of creating a duplicate. OBX-1 is only a position and can change between messages. See [lab results data flow](../architecture/lab-results-data-flow.md).
 - Keep the original v2 message, linked to the resources it produced, for audit and replay.
 - The companion repo `hl7v2-lab-results-to-fhir` demonstrates this mapping on synthetic messages.
 

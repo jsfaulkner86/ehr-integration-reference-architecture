@@ -11,7 +11,7 @@ This follows from [0003](0003-public-vs-confidential-client-pkce.md): the app is
 ## Decision
 
 - Access and refresh tokens are stored **only on the server**, encrypted at rest and keyed to a server-side session.
-- The browser receives a session cookie that is `HttpOnly`, `Secure`, `SameSite=Lax` (or `Strict` where launch flows allow), and short-lived.
+- The browser receives a short-lived session cookie that is `HttpOnly` and `Secure`. For standalone launch it's `SameSite=Lax`. When the EHR embeds the app in a cross-site iframe, browsers withhold `Lax`/`Strict` cookies, so embedded sessions use `SameSite=None; Secure` (with `Partitioned` where third-party cookies are restricted). Those sessions rely on the OAuth `state` check plus an anti-CSRF token for any state-changing request.
 - Each session is bound to one launch: one FHIR server, one patient context. A new launch creates a new session, so context can't leak between charts.
 - Refresh tokens are rotated whenever the server supports it. A failed refresh ends the session and asks the user to re-launch.
 
@@ -27,7 +27,7 @@ This follows from [0003](0003-public-vs-confidential-client-pkce.md): the app is
 
 - **Easier:** answering "where is PHI access controlled?" There's one place, and it's logged.
 - **Harder:** the session store is now sensitive infrastructure (encryption keys, expiry, scaling).
-- **To watch:** EHRs that embed the app in an iframe can affect cookie behavior. Test `SameSite` settings against each vendor's embedding during sandbox testing, and note the results in the [playbook](../playbook/).
+- **To watch:** browser third-party-cookie policies keep changing. Test the embedded configuration in each vendor's EHR during sandbox testing, and note the results in the [playbook](../playbook/).
 
 ## Implementation notes
 

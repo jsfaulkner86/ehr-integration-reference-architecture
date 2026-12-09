@@ -6,7 +6,7 @@
 
 Scopes decide what the app can read. Asking for broad access (`patient/*.read`) makes development easier, but it fails the HIPAA [minimum necessary](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html) standard in spirit, slows down vendor and customer security reviews, and puts patients off at the consent screen.
 
-SMART App Launch 2.0 introduced finer-grained scopes: separate permissions (`c r u d s`) and optional search-parameter limits, such as restricting `Observation` to the laboratory category. Not every server supports these yet, and older deployments still expect SMART 1.0 syntax (`.read`).
+SMART App Launch 2.0 introduced finer-grained scopes: separate permissions (`c r u d s`) and optional search-parameter limits, such as restricting `Observation` to the laboratory category. US Core 6.1.0, now the certified floor, expects servers to support category-level scopes. Older or uncertified deployments may still expect SMART 1.0 syntax (`.read`).
 
 ## Decision
 
@@ -15,7 +15,7 @@ Request only what lab-results display needs:
 | Purpose | SMART 2.0 scope | SMART 1.0 fallback |
 |---|---|---|
 | Lab results | `patient/Observation.rs?category=http://terminology.hl7.org/CodeSystem/observation-category\|laboratory` | `patient/Observation.read` |
-| Lab reports | `patient/DiagnosticReport.rs` | `patient/DiagnosticReport.read` |
+| Lab reports | `patient/DiagnosticReport.rs?category=http://terminology.hl7.org/CodeSystem/v2-0074\|LAB` | `patient/DiagnosticReport.read` |
 | Header (name, DOB) | `patient/Patient.r` | `patient/Patient.read` |
 | Who is signed in | `openid fhirUser` | `openid fhirUser` |
 | Context | `launch` (EHR launch) or `launch/patient` (standalone) | same |

@@ -57,3 +57,34 @@ def test_history_mode_finds_deleted_term(tmp_path, monkeypatch):
     monkeypatch.chdir(repo)
     assert main(["--terms", str(t), "--history"]) == 1
     assert main(["--terms", str(t), str(repo)]) == 0
+
+
+def test_matches_dot_and_slash_separators():
+    assert find_hits("Acme.Health portal", ["acme health"]) == ["acme health"]
+    assert find_hits("acme/health", ["acme health"]) == ["acme health"]
+
+
+def test_history_mode_scans_commit_messages(tmp_path, monkeypatch):
+    t = tmp_path / "terms"
+    t.write_text("secretclient\n")
+    repo = tmp_path / "r"
+    repo.mkdir()
+    git(repo, "init", "-q")
+    (repo / "doc.md").write_text("clean\n")
+    git(repo, "add", "doc.md")
+    git(repo, "commit", "-q", "-m", "work for SecretClient")
+    monkeypatch.chdir(repo)
+    assert main(["--terms", str(t), "--history"]) == 1
+
+
+def test_history_mode_scans_content_lines_that_look_like_headers(tmp_path, monkeypatch):
+    t = tmp_path / "terms"
+    t.write_text("secretclient\n")
+    repo = tmp_path / "r"
+    repo.mkdir()
+    git(repo, "init", "-q")
+    (repo / "notes.txt").write_text("++ SecretClient note\n")
+    git(repo, "add", "notes.txt")
+    git(repo, "commit", "-q", "-m", "add")
+    monkeypatch.chdir(repo)
+    assert main(["--terms", str(t), "--history"]) == 1
