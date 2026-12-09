@@ -32,8 +32,6 @@ flowchart LR
 | [`security-compliance.md`](security-compliance.md) | HIPAA considerations, threat model, PHI handling |
 | [`testing-strategy.md`](testing-strategy.md) | Sandboxes, synthetic data, conformance testing |
 
-*Folders marked in this table are being filled in; see [`decisions/`](decisions/) for what's published so far.*
-
 ## Standards this builds on
 
 - [HL7 FHIR R4](https://hl7.org/fhir/R4/) and [US Core](https://hl7.org/fhir/us/core/)
