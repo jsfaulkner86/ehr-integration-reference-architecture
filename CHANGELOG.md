@@ -4,6 +4,12 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- Delivery timeline now shows milestones, seven decision gates (G0–G6) and the critical path.
+- Decision-gate table: what each gate decides, who decides, the evidence required, and which decision records it settles.
+- Decision index shows the gate at which each record must be accepted.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
