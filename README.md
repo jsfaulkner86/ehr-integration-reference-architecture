@@ -52,12 +52,12 @@ flowchart LR
 Two small, runnable demos prove the designs work:
 
 - **`smart-on-fhir-launch-demo`**: a SMART app that launches against public EHR sandboxes and reads lab results. *(coming soon)*
-- **`hl7v2-lab-results-to-fhir`**: converts synthetic HL7 v2 lab messages into FHIR. *(coming soon)*
+- [**`hl7v2-lab-results-to-fhir`**](https://github.com/jsfaulkner86/hl7v2-lab-results-to-fhir): converts synthetic HL7 v2 lab messages into FHIR, with corrected results updating the original. Try it in your browser with one click (GitHub Codespaces).
 - [**`ehr-mcp`**](https://github.com/jsfaulkner86/ehr-mcp): a FHIR R4 data layer with SMART on FHIR auth for multi-agent AI systems.
 
 ## Roadmap
 
-- **Now:** the two demos above.
+- **Now:** the SMART launch demo. The HL7 v2 converter is published.
 - **Ongoing:** keep the [EHR comparison matrix](playbook/ehr-comparison-matrix.md) in step with vendor documentation. Each cell links its source, and corrections are welcome (see [Contributing](CONTRIBUTING.md)).
 
 Changes are recorded in the [changelog](CHANGELOG.md).

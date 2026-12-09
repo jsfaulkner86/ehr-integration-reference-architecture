@@ -10,6 +10,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Decision-gate table: what each gate decides, who decides, the evidence required, and which decision records it settles.
 - Decision index shows the gate at which each record must be accepted.
 
+### Changed
+
+- Demos: linked the published [`hl7v2-lab-results-to-fhir`](https://github.com/jsfaulkner86/hl7v2-lab-results-to-fhir) converter.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
