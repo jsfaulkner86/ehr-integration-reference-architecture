@@ -1,5 +1,64 @@
 # EHR Integration Reference Architecture
 
-Work in progress.
+**Delivering lab results into Epic, athenahealth and eClinicalWorks with SMART on FHIR and HL7 v2.**
+
+This is a vendor-neutral reference architecture for one of the most common integration problems in healthcare: getting lab results from the lab system to the clinician and the patient, inside the EHR they already use. It is written from the architect's chair. It covers the decisions, the trade-offs, the delivery plan, and the places these projects tend to slip.
+
+## Who this is for
+
+CTOs, product and engineering leads, and integration teams who are planning or rescuing an EHR integration and want to see the reasoning, not just the code.
+
+## The problem
+
+A lab result has to travel a long way. It starts as an HL7 v2 `ORU^R01` message from a lab information system and becomes FHIR `DiagnosticReport` and `Observation` resources. It's read by a SMART on FHIR app that launches inside three different EHRs, each with its own registration process, scopes, quirks and review timeline. Every hop has a standard, and every standard leaves room for interpretation.
+
+```mermaid
+flowchart LR
+    LIS[Lab system] -- "HL7 v2 ORU^R01" --> IE[Interface engine]
+    IE -- "FHIR R4 / US Core" --> EHR[(EHR FHIR server)]
+    EHR -- "SMART on FHIR" --> APP[Lab results app]
+    APP --> CL[Clinician]
+    APP --> PT[Patient]
+```
+
+## What's inside
+
+| Folder | What you'll find |
+|---|---|
+| [`architecture/`](architecture/) | System context, SMART launch sequences, lab-result data flow, per-EHR adapter layer |
+| [`decisions/`](decisions/) | Architecture decision records: one page per decision, with the options considered |
+| [`playbook/`](playbook/) | Epic vs athenahealth vs eCW comparison, registration checklists, go-live readiness |
+| [`delivery/`](delivery/) | Phased delivery plan, team roles, risk register |
+| [`security-compliance.md`](security-compliance.md) | HIPAA considerations, threat model, PHI handling |
+| [`testing-strategy.md`](testing-strategy.md) | Sandboxes, synthetic data, conformance testing |
+
+*Folders marked in this table are being filled in; see [`decisions/`](decisions/) for what's published so far.*
+
+## Standards this builds on
+
+- [HL7 FHIR R4](https://hl7.org/fhir/R4/) and [US Core](https://hl7.org/fhir/us/core/)
+- [SMART App Launch](https://hl7.org/fhir/smart-app-launch/)
+- [HL7 v2-to-FHIR mapping](https://build.fhir.org/ig/HL7/v2-to-fhir/)
+- [ONC standardized API certification, §170.315(g)(10)](https://www.healthit.gov/test-method/standardized-api-patient-and-population-services)
+- [DirectTrust](https://directtrust.org/) secure messaging, as a push-delivery alternative
+- [ONC Inferno](https://inferno.healthit.gov/) for conformance testing
+
+## Demos
+
+Two small, runnable demos prove the designs work:
+
+- **`smart-on-fhir-launch-demo`**: a SMART app that launches against public EHR sandboxes and reads lab results. *(coming soon)*
+- **`hl7v2-lab-results-to-fhir`**: converts synthetic HL7 v2 lab messages into FHIR. *(coming soon)*
+- [**`ehr-mcp`**](https://github.com/jsfaulkner86/ehr-mcp): a FHIR R4 data layer with SMART on FHIR auth for multi-agent AI systems.
+
+## About the author
+
+**John Faulkner, EHR Integration Architect.** I lead SMART on FHIR and HL7 integration work across Epic, athenahealth and eClinicalWorks, as architect and technical lead for development teams. I have 14 years of experience in Epic environments.
+
+[LinkedIn](https://linkedin.com/in/johnathonfaulkner) · [GitHub](https://github.com/jsfaulkner86)
+
+Everything here is vendor-neutral and uses only public documentation, public sandboxes and synthetic data. Vendor names are used for factual reference only and don't imply endorsement.
+
+---
 
 License: documentation [CC BY 4.0](LICENSE), tools [MIT](tools/LICENSE).
