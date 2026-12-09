@@ -1,5 +1,11 @@
 # EHR Integration Reference Architecture
 
+[![Checks](https://github.com/jsfaulkner86/ehr-integration-reference-architecture/actions/workflows/checks.yml/badge.svg)](https://github.com/jsfaulkner86/ehr-integration-reference-architecture/actions/workflows/checks.yml)
+[![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-blue.svg)](LICENSE)
+[![FHIR R4](https://img.shields.io/badge/FHIR-R4%204.0.1-orange.svg)](https://hl7.org/fhir/R4/)
+[![SMART App Launch 2.0](https://img.shields.io/badge/SMART%20App%20Launch-2.0-orange.svg)](https://hl7.org/fhir/smart-app-launch/)
+[![US Core 6.1.0](https://img.shields.io/badge/US%20Core-6.1.0-orange.svg)](https://hl7.org/fhir/us/core/STU6.1/)
+
 **Delivering lab results into Epic, athenahealth and eClinicalWorks with SMART on FHIR and HL7 v2.**
 
 This is a vendor-neutral reference architecture for one of the most common integration problems in healthcare: getting lab results from the lab system to the clinician and the patient, inside the EHR they already use. It is written from the architect's chair. It covers the decisions, the trade-offs, the delivery plan, and the places these projects tend to slip.
@@ -48,6 +54,17 @@ Two small, runnable demos prove the designs work:
 - **`smart-on-fhir-launch-demo`**: a SMART app that launches against public EHR sandboxes and reads lab results. *(coming soon)*
 - **`hl7v2-lab-results-to-fhir`**: converts synthetic HL7 v2 lab messages into FHIR. *(coming soon)*
 - [**`ehr-mcp`**](https://github.com/jsfaulkner86/ehr-mcp): a FHIR R4 data layer with SMART on FHIR auth for multi-agent AI systems.
+
+## Roadmap
+
+- **Now:** the two demos above.
+- **Ongoing:** keep the [EHR comparison matrix](playbook/ehr-comparison-matrix.md) in step with vendor documentation. Each cell links its source, and corrections are welcome (see [Contributing](CONTRIBUTING.md)).
+
+Changes are recorded in the [changelog](CHANGELOG.md).
+
+## Contributing and security
+
+Corrections backed by a public source are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Report security concerns privately as described in [SECURITY.md](SECURITY.md). This repository never contains patient data.
 
 ## About the author
 

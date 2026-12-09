@@ -1,0 +1,17 @@
+name: Suggestion
+description: A topic, pattern or decision record you'd like added.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help, and why
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-phi
+    attributes:
+      label: Data check
+      options:
+        - label: This issue contains no real patient data, credentials or production endpoints.
+          required: true

@@ -1,0 +1,30 @@
+name: Correction
+description: Something here is inaccurate or out of date (a standard, vendor program or claim).
+labels: [correction]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: HL7, FHIR/SMART spec, ONC, or the vendor's developer docs.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-phi
+    attributes:
+      label: Data check
+      options:
+        - label: This issue contains no real patient data, credentials or production endpoints.
+          required: true
