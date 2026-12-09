@@ -1,0 +1,70 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  scrub:
+    name: No client-identifying terms
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest tools -q
+      - name: Scan every commit
+        env:
+          SCRUB_TERMS: ${{ secrets.SCRUB_TERMS }}
+        # The banned-terms list is kept off GitHub by default; the owner's local
+        # pre-push hook runs this scan. If a SCRUB_TERMS secret is set, CI runs it too.
+        run: |
+          if [ -z "$SCRUB_TERMS" ]; then
+            echo "::notice::SCRUB_TERMS not set; history scan runs locally before each push."
+          else
+            python tools/scrub_check.py --history
+          fi
+
+  links:
+    name: Links resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress './**/*.md'
+          fail: true
+
+  mermaid:
+    name: Diagrams render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Extract Mermaid blocks
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("/tmp/mmd"); out.mkdir()
+          n = 0
+          for md in pathlib.Path(".").rglob("*.md"):
+              if any(p.startswith(".") for p in md.parts):
+                  continue
+              for i, block in enumerate(re.findall(r"```mermaid\n(.*?)```", md.read_text(), re.S)):
+                  n += 1
+                  (out / f"{md.as_posix().replace('/', '__')}__{i}.mmd").write_text(block)
+          print(f"{n} Mermaid block(s) found")
+          PY
+      - name: Render each block
+        run: |
+          shopt -s nullglob
+          for f in /tmp/mmd/*.mmd; do
+            echo "Rendering $f"
+            npx -y @mermaid-js/mermaid-cli@11 -p .github/puppeteer.json -i "$f" -o /tmp/out.svg
+          done
